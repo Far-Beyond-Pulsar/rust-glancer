@@ -38,15 +38,12 @@ impl NativeOsString {
         #[cfg(windows)]
         {
             use std::os::windows::ffi::OsStringExt as _;
-            let mut chunks = self.0.chunks_exact(2);
+            let (chunks, remainder) = self.0.as_chunks::<2>();
             let units = chunks
-                .by_ref()
-                .map(|bytes| u16::from_le_bytes([bytes[0], bytes[1]]))
+                .iter()
+                .map(|bytes| u16::from_le_bytes(*bytes))
                 .collect::<Vec<_>>();
-            chunks
-                .remainder()
-                .is_empty()
-                .then(|| OsString::from_wide(&units))
+            remainder.is_empty().then(|| OsString::from_wide(&units))
         }
     }
 

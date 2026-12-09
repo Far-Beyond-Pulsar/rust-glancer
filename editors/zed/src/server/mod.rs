@@ -144,6 +144,9 @@ impl ServerPlatform {
             (zed::Os::Windows, zed::Architecture::X8664) => {
                 ("x86_64-pc-windows-msvc", "rust-glancer.exe")
             }
+            (zed::Os::Windows, zed::Architecture::Aarch64) => {
+                ("aarch64-pc-windows-msvc", "rust-glancer.exe")
+            }
             _ => {
                 return Err(format!(
                     "managed Rust Glancer binaries are unavailable for {os:?}/{architecture:?}"
@@ -296,6 +299,12 @@ mod tests {
                 zed::Os::Windows,
                 zed::Architecture::X8664,
                 "x86_64-pc-windows-msvc",
+                "rust-glancer.exe",
+            ),
+            (
+                zed::Os::Windows,
+                zed::Architecture::Aarch64,
+                "aarch64-pc-windows-msvc",
                 "rust-glancer.exe",
             ),
         ];
