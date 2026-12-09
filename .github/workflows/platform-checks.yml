@@ -97,7 +97,7 @@ jobs:
 
   compare-lsp-windows:
     name: compare-lsp (windows)
-    if: inputs.os == 'windows-latest'
+    if: startsWith(inputs.os, 'windows-')
     needs: build-server
     runs-on: ${{ inputs.os }}
     timeout-minutes: 45
